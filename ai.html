@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengetahuan dari AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay">
+    <h1>🤖 Jelajahi Pengetahuan dari AI</h1>
+    <p>Ketik pertanyaanmu di bawah ini untuk mencari pengetahuan:</p>
+
+    <form action="https://www.google.com/search" method="get" target="_blank">
+      <input type="text" name="q" placeholder="Tanyakan sesuatu..." style="padding:10px; width:300px; border-radius:10px;">
+      <button type="submit" style="padding:10px 20px; border-radius:10px; margin-left:10px;">Cari</button>
+    </form>
+
+    <p><a href="index.html">⬅ Kembali ke Beranda</a></p>
+  </div>
+
+  <!-- 💬 Chatbot -->
+  <div class="chatbot-button" onclick="toggleChat()">🤖</div>
+
+  <div class="chatbox" id="chatbox">
+    <p><b>AI Assistant:</b> Halo! Mau tanya tentang apa hari ini?</p>
+    <input type="text" id="userInput" placeholder="Ketik pertanyaan..." style="width: 100%; padding: 8px; border-radius: 8px; margin-top: 5px;">
+    <button onclick="sendMessage()" style="margin-top: 5px; padding: 8px 15px; border-radius: 8px;">Kirim</button>
+    <div id="chatResponse" style="margin-top: 10px;"></div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chat = document.getElementById("chatbox");
+      chat.style.display = chat.style.display === "block" ? "none" : "block";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const response = document.getElementById("chatResponse");
+      const pesan = input.value.toLowerCase();
+
+      let jawaban = "Saya tidak yakin tentang itu. Coba tanya hal lain tentang teknologi.";
+
+      if (pesan.includes("ai")) jawaban = "AI adalah kecerdasan buatan yang meniru cara berpikir manusia.";
+      else if (pesan.includes("robot")) jawaban = "Robot adalah mesin yang dapat bergerak dan melakukan tugas otomatis.";
+      else if (pesan.includes("internet")) jawaban = "Internet menghubungkan miliaran perangkat di seluruh dunia.";
+      else if (pesan.includes("terima kasih")) jawaban = "Sama-sama! Senang bisa membantu 😊";
+
+      response.innerHTML = "<b>AI:</b> " + jawaban;
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

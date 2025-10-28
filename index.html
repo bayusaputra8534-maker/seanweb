@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknologi Masa Depan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay">
+    <h1>Selamat Datang di Dunia Teknologi Masa Depan</h1>
+    <p>Jelajahi dunia inovasi: video, musik, dan kecerdasan buatan.</p>
+
+    <div class="menu">
+      <a href="video.html">🎥 Tonton Video</a>
+      <a href="musik.html">🎵 Dengarkan Musik</a>
+      <a href="ai.html">🤖 Pengetahuan AI</a>
+    </div>
+  </div>
+
+  <!-- 💬 CHATBOT DITAMBAHKAN DI SINI, TEPAT SEBELUM </body> -->
+  <div class="chatbot-button" onclick="toggleChat()">🤖</div>
+
+  <div class="chatbox" id="chatbox">
+    <p><b>AI Assistant:</b> Halo! Mau tanya tentang apa hari ini?</p>
+    <input type="text" id="userInput" placeholder="Ketik pertanyaan..." style="width: 100%; padding: 8px; border-radius: 8px; margin-top: 5px;">
+    <button onclick="sendMessage()" style="margin-top: 5px; padding: 8px 15px; border-radius: 8px;">Kirim</button>
+    <div id="chatResponse" style="margin-top: 10px;"></div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chat = document.getElementById("chatbox");
+      chat.style.display = chat.style.display === "block" ? "none" : "block";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const response = document.getElementById("chatResponse");
+      const pesan = input.value.toLowerCase();
+
+      let jawaban = "Saya tidak yakin tentang itu. Coba tanya hal lain tentang teknologi.";
+
+      if (pesan.includes("ai")) jawaban = "AI adalah kecerdasan buatan yang meniru cara berpikir manusia.";
+      else if (pesan.includes("robot")) jawaban = "Robot adalah mesin yang dapat bergerak dan melakukan tugas otomatis.";
+      else if (pesan.includes("internet")) jawaban = "Internet menghubungkan miliaran perangkat di seluruh dunia.";
+      else if (pesan.includes("terima kasih")) jawaban = "Sama-sama! Senang bisa membantu 😊";
+
+      response.innerHTML = "<b>AI:</b> " + jawaban;
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

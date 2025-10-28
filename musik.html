@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musik Masa Depan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎧 Musik Masa Depan</h1>
+  <nav class="menu">
+    <a href="index.html">Beranda</a>
+    <a href="musik.html">Musik</a>
+    <a href="video.html">Video</a>
+    <a href="ai.html">AI</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Putar, Unggah, dan Unduh Musik Favoritmu</h2>
+
+  <!-- Pencarian -->
+  <input type="text" id="searchMusic" placeholder="Cari musik..." style="width: 60%; padding: 8px;">
+  
+  <!-- Pemutar musik -->
+  <audio id="musicPlayer" controls style="display: block; margin-top: 15px; width: 80%;"></audio>
+
+  <!-- Upload musik -->
+  <h3>Unggah Musikmu Sendiri</h3>
+  <input type="file" id="uploadMusic" accept="audio/*">
+
+  <!-- Daftar musik -->
+  <ul id="musicList"></ul>
+</main>
+
+<script>
+const musicList = document.getElementById("musicList");
+const uploadMusic = document.getElementById("uploadMusic");
+const musicPlayer = document.getElementById("musicPlayer");
+const searchInput = document.getElementById("searchMusic");
+
+let musics = [];
+
+uploadMusic.addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    musics.push({ name: file.name, url });
+    tampilkanMusik();
+  }
+});
+
+function tampilkanMusik(filter = "") {
+  musicList.innerHTML = "";
+  musics
+    .filter(m => m.name.toLowerCase().includes(filter.toLowerCase()))
+    .forEach((m, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        🎵 ${m.name}
+        <button onclick="putarMusik('${m.url}')">▶️ Putar</button>
+        <a href="${m.url}" download="${m.name}">⬇️ Unduh</a>
+      `;
+      musicList.appendChild(li);
+    });
+}
+
+function putarMusik(url) {
+  musicPlayer.src = url;
+  musicPlayer.play();
+}
+
+searchInput.addEventListener("input", (e) => {
+  tampilkanMusik(e.target.value);
+});
+</script>
+
+</body>
+</html>
